@@ -8,7 +8,13 @@ from northwind_agent.store import open_client
 @pytest.fixture(scope="session")
 def settings(tmp_path_factory):
     # A throwaway index, so tests never touch or lock data/qdrant.
-    return Settings(_env_file=None, qdrant_path=tmp_path_factory.mktemp("qdrant"))
+    # Empty Langfuse keys, so no test can send a trace even if the shell has keys set.
+    return Settings(
+        _env_file=None,
+        qdrant_path=tmp_path_factory.mktemp("qdrant"),
+        langfuse_public_key="",
+        langfuse_secret_key="",
+    )
 
 
 @pytest.fixture(scope="session")

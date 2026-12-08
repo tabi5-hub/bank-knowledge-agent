@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     llm_base_url: str = ""
     llm_api_key: SecretStr = SecretStr("")
     llm_model: str = ""
+    # Scores answers in evals/. Not used by the app.
+    judge_model: str = ""
+    judge_fallback_model: str = "gemma-4-31b-it"
 
     langfuse_public_key: str = ""
     langfuse_secret_key: SecretStr = SecretStr("")

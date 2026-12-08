@@ -1,0 +1,57 @@
+{
+  "judge": "gpt-oss-120b",
+  "misattributed": {
+    "answer": "Senior underwriter exceptions may approve scores 600–619 (personal loans) or 640–659 (mortgages) with mitigating factors [Mortgage Underwriting Standard].",
+    "scores": {
+      "faithfulness": 1.0,
+      "attribution": 0.0
+    },
+    "errors": {},
+    "claims": [
+      {
+        "claim": "Senior underwriter exceptions may approve scores 600–619 (personal loans) or 640–659 (mortgages) with mitigating factors",
+        "cited": [
+          "Mortgage Underwriting Standard"
+        ],
+        "supported": false,
+        "reason": "The cited text states that a senior underwriter may approve scores from 640 to 659 with documented mitigating factors, but it does not mention approval of scores 600–619 for personal loans. Therefore the claim is not fully supported.",
+        "numbers_missing": [
+          "600",
+          "619"
+        ]
+      }
+    ]
+  },
+  "corrected": {
+    "answer": "A senior underwriter may approve personal credit scores from 600 to 619 with mitigating factors [Consumer Credit Policy]. For mortgages, a senior underwriter may approve scores from 640 to 659 [Mortgage Underwriting Standard].",
+    "scores": {
+      "faithfulness": 0.5,
+      "attribution": 1.0
+    },
+    "errors": {},
+    "claims": [
+      {
+        "claim": "A senior underwriter may approve personal credit scores from 600 to 619 with mitigating factors",
+        "cited": [
+          "Consumer Credit Policy"
+        ],
+        "supported": true,
+        "reason": "The cited Consumer Credit Policy explicitly states that a senior underwriter may approve scores from 600 to 619 with documented mitigating factors.",
+        "numbers_missing": []
+      },
+      {
+        "claim": "For mortgages, a senior underwriter may approve scores from 640 to 659",
+        "cited": [
+          "Mortgage Underwriting Standard"
+        ],
+        "supported": true,
+        "reason": "The cited Mortgage Underwriting Standard explicitly states that a senior underwriter may approve scores from 640 to 659 with documented mitigating factors.",
+        "numbers_missing": []
+      }
+    ]
+  },
+  "providers": [
+    "groq/openai/gpt-oss-120b",
+    "ovh/gpt-oss-120b"
+  ]
+}

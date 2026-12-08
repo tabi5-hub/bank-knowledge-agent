@@ -34,17 +34,17 @@ def app(client, settings, monkeypatch):
             pass
 
     calls = []
-    real_retrieve = pipeline.retrieve
+    real_search = pipeline.search_candidates
 
-    def recording_retrieve(question, role, client, settings, include_superseded=False):
+    def recording_search(question, role, client, settings, include_superseded=False):
         calls.append((question, role, include_superseded))
-        return real_retrieve(question, role, client, settings, include_superseded)
+        return real_search(question, role, client, settings, include_superseded)
 
     llm = FakeLLM()
     monkeypatch.setattr(config, "Settings", lambda: settings)
     monkeypatch.setattr(pipeline, "build_llm", lambda _: llm)
     monkeypatch.setattr(pipeline, "open_client", lambda _: SharedClient())
-    monkeypatch.setattr(pipeline, "retrieve", recording_retrieve)
+    monkeypatch.setattr(pipeline, "search_candidates", recording_search)
 
     at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=60).run()
     at.calls, at.llm = calls, llm

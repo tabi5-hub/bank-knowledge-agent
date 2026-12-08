@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 
 from northwind_agent.config import Settings
@@ -46,6 +46,8 @@ def build_llm(settings: Settings) -> ChatOpenAI:
         temperature=0,
         timeout=60,
         max_retries=2,
+        # So traces can record which provider served the call.
+        include_response_headers=True,
     )
 
 
@@ -77,7 +79,11 @@ def check_citations(reply: str, hits: list[Hit]) -> Answer:
     return Answer(UNKNOWN, [], None if plain == UNKNOWN.lower() else reply)
 
 
+def generate(question: str, hits: list[Hit], llm: BaseChatModel) -> AIMessage:
+    return llm.invoke(build_messages(question, hits))
+
+
 def answer(question: str, hits: list[Hit], llm: BaseChatModel) -> Answer:
     if not hits:
         return Answer(UNKNOWN, [])
-    return check_citations(str(llm.invoke(build_messages(question, hits)).text), hits)
+    return check_citations(str(generate(question, hits, llm).text), hits)

@@ -3,6 +3,7 @@
 import argparse
 import sys
 
+from northwind_agent import tracing
 from northwind_agent.access import LEVELS
 from northwind_agent.config import Settings
 from northwind_agent.pipeline import ask_question, build_llm
@@ -33,6 +34,8 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as error:  # show one line, not a traceback, for endpoint and setup errors
         print(f"Error: {type(error).__name__}: {error}", file=sys.stderr)
         return 1
+    finally:
+        tracing.flush(settings)
 
     print(result.text)
     if result.sources:

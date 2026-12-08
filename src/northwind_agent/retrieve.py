@@ -29,6 +29,8 @@ class Hit:
     score: float
     # Title of the replacing document, or None if this document is current.
     superseded_by: str | None = None
+    # "file.md#n", the id written to traces.
+    chunk_id: str = ""
 
 
 def _check_filter(hits: list[Hit], allowed: list[str], include_superseded: bool) -> None:
@@ -96,11 +98,21 @@ def search_candidates(
             text=point.payload["text"],
             score=point.score,
             superseded_by=point.payload["superseded_by"],
+            chunk_id=f"{point.payload['source']}#{point.payload['chunk_index']}",
         )
         for point in response.points
     ]
     _check_filter(hits, allowed, include_superseded)
     return hits
+
+
+def rerank(question: str, candidates: list[Hit], settings: Settings) -> list[Hit]:
+    """The best `top_k` candidates, scored by the cross-encoder."""
+    if not candidates:
+        return []
+    scores = rerank_model(settings).rerank(question, [hit.text for hit in candidates])
+    ranked = sorted(zip(scores, candidates, strict=True), key=lambda pair: pair[0], reverse=True)
+    return [replace(hit, score=float(score)) for score, hit in ranked[: settings.top_k]]
 
 
 def retrieve(
@@ -110,10 +122,6 @@ def retrieve(
     settings: Settings,
     include_superseded: bool = False,
 ) -> list[Hit]:
-    """The best `top_k` chunks for `question`, scored by the cross-encoder."""
+    """Search, then rerank."""
     candidates = search_candidates(question, role, client, settings, include_superseded)
-    if not candidates:
-        return []
-    scores = rerank_model(settings).rerank(question, [hit.text for hit in candidates])
-    ranked = sorted(zip(scores, candidates, strict=True), key=lambda pair: pair[0], reverse=True)
-    return [replace(hit, score=float(score)) for score, hit in ranked[: settings.top_k]]
+    return rerank(question, candidates, settings)
