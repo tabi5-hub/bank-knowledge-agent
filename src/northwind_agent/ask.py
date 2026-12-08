@@ -15,6 +15,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("question")
     # A demo control, not authentication: anyone running this can pick any role.
     parser.add_argument("--role", choices=LEVELS, default="public")
+    parser.add_argument(
+        "--include-superseded",
+        action="store_true",
+        help="also search replaced documents, for audits",
+    )
     args = parser.parse_args(argv)
 
     settings = Settings()
@@ -22,7 +27,7 @@ def main(argv: list[str] | None = None) -> int:
         llm = build_llm(settings)
         client = open_client(settings)
         try:
-            hits = retrieve(args.question, args.role, client, settings)
+            hits = retrieve(args.question, args.role, client, settings, args.include_superseded)
         finally:
             client.close()
         result = answer(args.question, hits, llm)
@@ -37,7 +42,8 @@ def main(argv: list[str] | None = None) -> int:
     if result.sources:
         print("\nSources:")
         for hit in result.sources:
-            print(f"- {hit.title} ({hit.source})")
+            old = f" [superseded by {hit.superseded_by}]" if hit.superseded_by else ""
+            print(f"- {hit.title} ({hit.source}){old}")
     if result.rejected_reply is not None:
         print("(The model's reply was withheld: it failed the citation check.)", file=sys.stderr)
     return 0

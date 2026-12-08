@@ -18,9 +18,9 @@ Tick a box only after running the check. Targets are initial and may change afte
 - [ ] Reranker improves MRR over hybrid alone; latency recorded
 - [ ] Two-document questions retrieve both documents (question 6 passes, question 19 fails)
 
-- [ ] The current document always ranks above the one it supersedes
+- [x] Superseded documents are not retrieved unless asked for (automated test, every role)
 
-### Baseline, 2026-12-08 (`uv run python evals/hit_rate.py`)
+### Baseline with superseded documents included, 2026-12-08
 40 documents, 121 chunks (3 per document, 4 for the Everyday Current Account Terms), 120 to 380
 tokens, average 313.
 
@@ -37,6 +37,9 @@ tokens, average 313.
 - Q30: both consumer credit policies rank above the mortgage standard.
 - A superseded document is in the top 5 for questions 11, 12, 17, 18, 30, 32, 33.
 - It ranks above its replacement (or the replacement is absent) for questions 17 and 18.
+
+After excluding superseded documents: top-1 29/31, top-5 30/31, fact in top-5 29/31, no superseded
+document in any result. Questions 6, 14, 19 and 30 still fail. Table in `README.md`.
 
 Previous corpus (30 one-chunk documents): 19/19 top-1. Not comparable question by question, because
 questions 1, 2, 3, 6 and 12 were reworded to name the product.

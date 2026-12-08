@@ -18,6 +18,7 @@ uv run ruff format .     # format
 uv run python -m northwind_agent.ingest                          # rebuild the index
 uv run python evals/hit_rate.py                                  # retrieval hit rates
 uv run python -m northwind_agent.ask "question" --role staff     # public | staff | compliance
+                                                                 # add --include-superseded for audits
 ```
 Re-run ingest after changing documents, chunk settings or embedding models. The first run downloads
 the models. No UI command exists yet.
@@ -36,6 +37,8 @@ the models. No UI command exists yet.
   prompt to hide documents, and never send disallowed text to the LLM, the reranker or traces.
 - A missing role means `public`; an unknown role is an error. A document without a valid level
   is rejected at ingestion.
+- Superseded documents are excluded from search by default. `include_superseded` never widens
+  what a role may read.
 - Answers cite their source documents. Without evidence, the agent says it does not know.
 - Only fictional data goes to the LLM endpoint.
 - Never index `evals/`.

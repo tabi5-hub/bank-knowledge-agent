@@ -1,6 +1,6 @@
 """Role-filtered hybrid search, fused with RRF, then reranked."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from qdrant_client import QdrantClient, models
 
@@ -27,25 +27,42 @@ class Hit:
     access_level: str
     text: str
     score: float
+    # Title of the replacing document, or None if this document is current.
+    superseded_by: str | None = None
 
 
-def _check_access(hits: list[Hit], allowed: list[str]) -> None:
+def _check_filter(hits: list[Hit], allowed: list[str], include_superseded: bool) -> None:
     # Second guard behind the query filter. Fail loudly instead of leaking.
     if any(hit.access_level not in allowed for hit in hits):
         raise RuntimeError("Access filter failed: search returned a disallowed chunk")
+    if not include_superseded and any(hit.superseded_by for hit in hits):
+        raise RuntimeError("Superseded filter failed: search returned a superseded chunk")
 
 
 def search_candidates(
-    question: str, role: str, client: QdrantClient, settings: Settings
+    question: str,
+    role: str,
+    client: QdrantClient,
+    settings: Settings,
+    include_superseded: bool = False,
 ) -> list[Hit]:
-    """Hybrid search over only the chunks that `role` may read."""
+    """Hybrid search over only the chunks that `role` may read.
+
+    Superseded documents are left out unless `include_superseded` is set, for audits. The option
+    never widens what the role may read.
+    """
     allowed = allowed_levels(role)
     if not client.collection_exists(COLLECTION):
         raise IndexMissingError("No index found. Run: uv run python -m northwind_agent.ingest")
 
-    only_allowed = models.Filter(
-        must=[models.FieldCondition(key="access_level", match=models.MatchAny(any=allowed))]
-    )
+    conditions: list[models.Condition] = [
+        models.FieldCondition(key="access_level", match=models.MatchAny(any=allowed))
+    ]
+    if not include_superseded:
+        conditions.append(
+            models.IsEmptyCondition(is_empty=models.PayloadField(key="superseded_by"))
+        )
+    only_allowed = models.Filter(must=conditions)
     dense = next(iter(dense_model(settings).query_embed(question)))
     sparse = next(iter(sparse_model(settings).query_embed(question)))
 
@@ -78,21 +95,25 @@ def search_candidates(
             access_level=point.payload["access_level"],
             text=point.payload["text"],
             score=point.score,
+            superseded_by=point.payload["superseded_by"],
         )
         for point in response.points
     ]
-    _check_access(hits, allowed)
+    _check_filter(hits, allowed, include_superseded)
     return hits
 
 
-def retrieve(question: str, role: str, client: QdrantClient, settings: Settings) -> list[Hit]:
+def retrieve(
+    question: str,
+    role: str,
+    client: QdrantClient,
+    settings: Settings,
+    include_superseded: bool = False,
+) -> list[Hit]:
     """The best `top_k` chunks for `question`, scored by the cross-encoder."""
-    candidates = search_candidates(question, role, client, settings)
+    candidates = search_candidates(question, role, client, settings, include_superseded)
     if not candidates:
         return []
     scores = rerank_model(settings).rerank(question, [hit.text for hit in candidates])
     ranked = sorted(zip(scores, candidates, strict=True), key=lambda pair: pair[0], reverse=True)
-    return [
-        Hit(hit.title, hit.source, hit.access_level, hit.text, float(score))
-        for score, hit in ranked[: settings.top_k]
-    ]
+    return [replace(hit, score=float(score)) for score, hit in ranked[: settings.top_k]]
