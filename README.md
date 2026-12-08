@@ -17,12 +17,13 @@ Portfolio project for AI engineering (LLMs and agents). All data is invented.
 | Part | State |
 |---|---|
 | Project setup, 30 documents | Done |
-| Ingestion and hybrid retrieval | Not built |
-| Reranking, agent, answers | Not built |
+| Ingestion, role-filtered hybrid retrieval, reranking | Done |
+| Cited answers, command line | Done |
+| Agent with tools | Not built |
 | Streamlit UI | Not built |
 | Langfuse tracing, Ragas evals | Not built |
 
-## Architecture (planned, placeholder)
+## Architecture (UI, tracing and evals are still planned)
 
 ```mermaid
 flowchart LR
@@ -45,6 +46,8 @@ flowchart LR
 uv sync
 cp .env.example .env   # then fill in your values
 uv run pytest
+uv run python -m northwind_agent.ingest
+uv run python -m northwind_agent.ask "What does a replacement debit card cost?" --role public
 ```
 
 ## Layout

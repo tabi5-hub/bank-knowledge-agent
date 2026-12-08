@@ -16,10 +16,28 @@
 | Markdown + front matter | Readable, diffable, metadata travels with the text | PDF, database | Skips real-world document parsing |
 | Access filter at retrieval | The LLM cannot leak what it never receives | Prompt instructions | Access level must be on every chunk |
 
-## Open
-- Embedding and reranker models. Candidates: `BAAI/bge-small-en-v1.5`, `Qdrant/bm25`,
-  `Xenova/ms-marco-MiniLM-L-6-v2`. Decide with measurements.
-- Chunking strategy. Candidate: split on markdown headings.
-- The access selector in the UI is a demo control, not authentication.
-- Langfuse and fastembed may read process environment variables, not `Settings`. Pass values
-  explicitly when wiring them.
+## Ingestion, retrieval and answers
+
+| Choice | Why | Rejected | Trade-off |
+|---|---|---|---|
+| `BAAI/bge-small-en-v1.5` (dense, 384 dim) | Small, fast on CPU, good English retrieval | `all-MiniLM-L6-v2` (reads only 256 tokens), larger BGE | English only |
+| `Qdrant/bm25` with IDF, measured `avg_len` | Exact terms and numbers; IDF favours rare words | Default `avg_len` of 256, longer than these documents | Re-measured on each ingest, using a private fastembed method |
+| `Xenova/ms-marco-MiniLM-L-6-v2` reranker | 80 MB, fast on CPU | `bge-reranker-base` (about 1 GB) | Trained on web search, not banking |
+| Chunks up to 400 tokens, 50 overlap | Embedder and reranker stop at 512, and the reranker also reads the question | 500 tokens | More chunks for long documents |
+| Split at markdown headings; title and section on each chunk | Keeps sections whole and each chunk understandable alone | Fixed-size splitting | Relies on well-formed markdown |
+| `qdrant-client` directly | Filter placement is visible and testable | `langchain-qdrant` | More code |
+| Filter inside both search branches, plus a post-check | Disallowed chunks are never candidates | Filtering results afterwards; prompt rules | Filter must be repeated per branch |
+| RRF fusion | Merges by rank; dense and BM25 scores are not comparable | Weighted score sum | Ignores how large score gaps are |
+| Rerank 20, keep 5 | Wide recall, small prompt | Reranking everything | Latency grows with candidates |
+| Citation check in code | Rejects replies with no citation or an unsupplied title | Trusting the prompt | Does not prove the source supports the claim; can reject a correct reply with a malformed citation |
+| Rebuild the index on every ingest | Simple, no stale or duplicate chunks | Incremental updates | Re-embeds everything |
+
+## Known limits
+- `--role` is self-declared. It is a demo control, not authentication.
+- BM25 word statistics cover all documents, including restricted ones. Restricted text is never
+  returned, but it can slightly change the ranking of allowed documents.
+- All 30 documents are 119 to 284 tokens, so each is one chunk. Retrieval is easier here than on
+  real documents.
+- No relevance cut-off: weak matches still reach the LLM, which must answer `I don't know`.
+- Langfuse is not wired yet. It may read process environment variables, not `Settings`.
+- The access selector in a future UI will also be a demo control.

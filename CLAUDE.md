@@ -14,8 +14,12 @@ cp .env.example .env     # first time only, then fill in
 uv run pytest            # tests
 uv run ruff check .      # lint
 uv run ruff format .     # format
+
+uv run python -m northwind_agent.ingest                          # rebuild the index
+uv run python -m northwind_agent.ask "question" --role staff     # public | staff | compliance
 ```
-No ingestion or UI command exists yet. Add each here when it is built.
+Re-run ingest after changing documents, chunk settings or embedding models. The first run downloads
+the models. No UI command exists yet.
 
 ## Layout
 - `data/docs/` documents; front matter is `title`, `department`, `access_level`
@@ -28,7 +32,7 @@ No ingestion or UI command exists yet. Add each here when it is built.
 - Access levels are hierarchical: `public` < `staff` < `compliance`.
 - Apply the access filter inside the Qdrant query, in every search branch. Never rely on the
   prompt to hide documents, and never send disallowed text to the LLM, the reranker or traces.
-- Unknown or missing access level means `public` for the asker; a document without a valid level
+- A missing role means `public`; an unknown role is an error. A document without a valid level
   is rejected at ingestion.
 - Answers cite their source documents. Without evidence, the agent says it does not know.
 - Only fictional data goes to the LLM endpoint.
