@@ -1,7 +1,7 @@
 import pytest
-from conftest import seed_questions
 
 from northwind_agent.retrieve import retrieve
+from northwind_agent.seed_questions import seed_questions
 
 
 @pytest.mark.parametrize("number", [4, 5, 11, 13, 17])

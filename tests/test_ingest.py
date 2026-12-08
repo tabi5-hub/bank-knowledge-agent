@@ -9,7 +9,7 @@ from northwind_agent.ingest import (
 )
 from northwind_agent.store import COLLECTION
 
-FIELDS = {"title", "department", "access_level", "source", "chunk_index", "text"}
+REQUIRED = {"title", "department", "access_level", "source", "chunk_index", "text"}
 
 
 def points(client):
@@ -20,8 +20,18 @@ def test_every_document_is_indexed_with_metadata(client):
     stored = points(client)
     assert {p.payload["source"] for p in stored} == {d.source for d in load_documents()}
     for point in stored:
-        assert set(point.payload) == FIELDS
-        assert all(str(value) != "" for value in point.payload.values())
+        assert set(point.payload) == REQUIRED | {"superseded_by"}
+        assert all(str(point.payload[key]) != "" for key in REQUIRED)
+
+
+def test_superseded_marker_is_on_every_chunk_of_old_documents(client):
+    marked = {p.payload["source"]: set() for p in points(client)}
+    for point in points(client):
+        marked[point.payload["source"]].add(point.payload["superseded_by"])
+    assert {source: values for source, values in marked.items() if values != {None}} == {
+        "policy-lending-credit-2024.md": {"Consumer Credit Policy"},
+        "policy-sanctions-screening-2023.md": {"Sanctions Screening Policy"},
+    }
 
 
 def test_chunks_fit_the_token_limit(client, settings):

@@ -16,13 +16,15 @@ uv run ruff check .      # lint
 uv run ruff format .     # format
 
 uv run python -m northwind_agent.ingest                          # rebuild the index
+uv run python evals/hit_rate.py                                  # retrieval hit rates
 uv run python -m northwind_agent.ask "question" --role staff     # public | staff | compliance
 ```
 Re-run ingest after changing documents, chunk settings or embedding models. The first run downloads
 the models. No UI command exists yet.
 
 ## Layout
-- `data/docs/` documents; front matter is `title`, `department`, `access_level`
+- `data/docs/` documents; front matter is `title`, `department`, `access_level`, plus
+  `superseded_by` on replaced documents
 - `src/northwind_agent/` code; settings in `config.py`
 - `app/` Streamlit; `evals/` seed questions and Ragas; `tests/` pytest
 
@@ -37,5 +39,7 @@ the models. No UI command exists yet.
 - Answers cite their source documents. Without evidence, the agent says it does not know.
 - Only fictional data goes to the LLM endpoint.
 - Never index `evals/`.
+- When a document changes, keep `evals/facts.yaml` true. Do not edit documents or questions only
+  to raise a hit rate.
 - Add dependencies with `uv add`. Add a test with each behaviour change.
 - Record tool and design choices in `DECISIONS.md`; update `CHECKLIST.md` when a check passes.

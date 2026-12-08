@@ -4,7 +4,7 @@ Tick a box only after running the check. Targets are initial and may change afte
 
 ## Setup
 - [x] `uv sync` succeeds on Python 3.12
-- [x] `uv run pytest` passes (30 documents, valid front matter, 15 / 9 / 6 by access level)
+- [x] `uv run pytest` passes (40 documents of 600 to 1,200 words, 19 / 12 / 9 by access level, recorded facts present)
 - [x] `uv run ruff check .` passes
 - [x] `git check-ignore .env` prints `.env`
 
@@ -16,11 +16,30 @@ Tick a box only after running the check. Targets are initial and may change afte
 - [x] Hit rate@5 of at least 90% for answerable questions
 - [ ] Hybrid beats dense-only and BM25-only, or the result is explained
 - [ ] Reranker improves MRR over hybrid alone; latency recorded
-- [x] Two-document questions retrieve both documents
+- [ ] Two-document questions retrieve both documents (question 6 passes, question 19 fails)
 
-Measured 2026-12-08, one-off run: expected document in the top 5 and ranked first for 19 of 19
-answerable seed questions. With only 30 chunks, and questions written alongside the documents, this
-is a smoke test, not a quality measure.
+- [ ] The current document always ranks above the one it supersedes
+
+### Baseline, 2026-12-08 (`uv run python evals/hit_rate.py`)
+40 documents, 121 chunks (3 per document, 4 for the Everyday Current Account Terms), 120 to 380
+tokens, average 313.
+
+| Questions | Top-1 | Top-5 | Fact in top-5 |
+|---|---|---|---|
+| Original (1-19) | 17/19 | 18/19 | 17/19 |
+| Trap (24-35) | 11/12 | 12/12 | 12/12 |
+| All | 28/31 (90%) | 30/31 (97%) | 29/31 (94%) |
+
+- Q6: the Student account terms rank above the Everyday terms; both needed documents are in the top 5.
+- Q14: right document ranked first, but no returned chunk of it holds the one-hour deadline.
+- Q17: the superseded 2023 sanctions policy ranks first.
+- Q19: the filing procedure is missing from the top 5.
+- Q30: both consumer credit policies rank above the mortgage standard.
+- A superseded document is in the top 5 for questions 11, 12, 17, 18, 30, 32, 33.
+- It ranks above its replacement (or the replacement is absent) for questions 17 and 18.
+
+Previous corpus (30 one-chunk documents): 19/19 top-1. Not comparable question by question, because
+questions 1, 2, 3, 6 and 12 were reworded to name the product.
 
 ## Access control
 - [x] Zero disallowed chunks for every question at every level (automated test)
@@ -32,8 +51,10 @@ is a smoke test, not a quality measure.
 - [ ] Unanswerable and not-permitted questions get a refusal, without hinting at hidden content
 - [ ] Similar figures are not mixed up (for example debit vs credit card replacement fee)
 
-Smoke test 2026-12-08, four live questions: a cited public answer; the credit score question
-refused as `public` and answered with a citation as `staff`; an unanswerable question refused.
+Smoke test 2026-12-08 on the 40-document corpus, five live questions, one run each: a cited public
+answer; the credit score question refused as `public` and answered as `staff`; an unanswerable
+question refused; the sanctions threshold answered as 85%, with the superseded 90% also quoted and
+labelled as superseded.
 
 ## Evals (Ragas)
 - [ ] Faithfulness at least 0.9

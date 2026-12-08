@@ -32,12 +32,26 @@
 | Citation check in code | Rejects replies with no citation or an unsupplied title | Trusting the prompt | Does not prove the source supports the claim; can reject a correct reply with a malformed citation |
 | Rebuild the index on every ingest | Simple, no stale or duplicate chunks | Incremental updates | Re-embeds everything |
 
+## Realistic corpus
+
+| Choice | Why | Rejected | Trade-off |
+|---|---|---|---|
+| 40 documents of 600 to 1,200 words | Several chunks per document, so ranking and chunking matter | The original one-chunk documents | More text to keep consistent |
+| Near-duplicate products and overlapping procedures | Realistic confusion between similar figures | Distinct topics only | Questions must name the product |
+| `evals/facts.yaml` frozen before rewriting | A rewrite cannot silently drop or change a fact | Manual review | Matches exact wording, not meaning |
+| `superseded_by` stored on chunks, not yet filtered | Measure the problem before fixing it | Excluding old documents at once | Old figures can reach the LLM |
+| Evidence text per seed question | The right document is not enough if the chunk lacks the answer | Document hit rate only | Exact text match |
+
+## Next change to measure
+Exclude or down-rank superseded documents, then compare with the baseline in `CHECKLIST.md`.
+
 ## Known limits
 - `--role` is self-declared. It is a demo control, not authentication.
 - BM25 word statistics cover all documents, including restricted ones. Restricted text is never
   returned, but it can slightly change the ranking of allowed documents.
-- All 30 documents are 119 to 284 tokens, so each is one chunk. Retrieval is easier here than on
-  real documents.
+- The corpus is small (40 documents, 121 chunks) and invented. Documents, questions and expected
+  answers share one author, so hit rates are optimistic.
+- Superseded documents are still searched. See the table below.
 - No relevance cut-off: weak matches still reach the LLM, which must answer `I don't know`.
 - Langfuse is not wired yet. It may read process environment variables, not `Settings`.
 - The access selector in a future UI will also be a demo control.

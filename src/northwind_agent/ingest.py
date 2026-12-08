@@ -2,6 +2,7 @@
 
 import re
 import uuid
+from collections import Counter
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -24,6 +25,7 @@ class Document:
     department: str
     access_level: str
     body: str
+    superseded_by: str | None = None
 
 
 @dataclass(frozen=True)
@@ -34,6 +36,7 @@ class Chunk:
     source: str
     chunk_index: int
     text: str
+    superseded_by: str | None = None
 
 
 def load_documents(docs_dir: Path = DOCS_DIR) -> list[Document]:
@@ -53,10 +56,17 @@ def load_documents(docs_dir: Path = DOCS_DIR) -> list[Document]:
                 department=post["department"],
                 access_level=post["access_level"],
                 body=post.content,
+                superseded_by=post.get("superseded_by"),
             )
         )
     if not documents:
         raise ValueError(f"No markdown documents found in {docs_dir}")
+    titles = {d.title for d in documents}
+    for document in documents:
+        if document.superseded_by and document.superseded_by not in titles:
+            raise ValueError(
+                f"{document.source}: superseded_by names unknown {document.superseded_by!r}"
+            )
     return documents
 
 
@@ -100,13 +110,14 @@ def split_document(
                 source=document.source,
                 chunk_index=index,
                 text=f"{header}\n\n{text}",
+                superseded_by=document.superseded_by,
             )
         )
     return chunks
 
 
-def ingest(client: QdrantClient, settings: Settings, docs_dir: Path = DOCS_DIR) -> int:
-    """Rebuild the collection from scratch and return the number of chunks stored."""
+def ingest(client: QdrantClient, settings: Settings, docs_dir: Path = DOCS_DIR) -> dict[str, int]:
+    """Rebuild the collection from scratch and return the number of chunks per source file."""
     documents = load_documents(docs_dir)
     count = token_counter(settings)
     chunks = [chunk for doc in documents for chunk in split_document(doc, settings, count)]
@@ -146,17 +157,20 @@ def ingest(client: QdrantClient, settings: Settings, docs_dir: Path = DOCS_DIR) 
             for chunk, dense, sparse in zip(chunks, dense_vectors, sparse_vectors, strict=True)
         ],
     )
-    return len(chunks)
+    return dict(Counter(chunk.source for chunk in chunks))
 
 
 def main() -> None:
     settings = Settings()
     client = open_client(settings)
     try:
-        total = ingest(client, settings)
+        per_document = ingest(client, settings)
     finally:
         client.close()
-    print(f"Stored {total} chunks in {settings.qdrant_path}")
+    for source, count in sorted(per_document.items()):
+        print(f"{count:3}  {source}")
+    total = sum(per_document.values())
+    print(f"Stored {total} chunks from {len(per_document)} documents in {settings.qdrant_path}")
 
 
 if __name__ == "__main__":

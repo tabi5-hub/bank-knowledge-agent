@@ -16,7 +16,7 @@ Portfolio project for AI engineering (LLMs and agents). All data is invented.
 
 | Part | State |
 |---|---|
-| Project setup, 30 documents | Done |
+| Project setup, 40 documents | Done |
 | Ingestion, role-filtered hybrid retrieval, reranking | Done |
 | Cited answers, command line | Done |
 | Agent with tools | Not built |
@@ -54,10 +54,10 @@ uv run python -m northwind_agent.ask "What does a replacement debit card cost?" 
 
 | Path | Content |
 |---|---|
-| `data/docs/` | 30 bank documents with front matter |
+| `data/docs/` | 40 bank documents with front matter |
 | `src/northwind_agent/` | Application code |
 | `app/` | Streamlit UI (later) |
-| `evals/` | Seed questions, Ragas runs (later) |
+| `evals/` | Seed questions, recorded facts, hit-rate script, Ragas runs (later) |
 | `tests/` | Tests |
 
 See [DECISIONS.md](DECISIONS.md) and [CHECKLIST.md](CHECKLIST.md).
