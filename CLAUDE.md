@@ -17,11 +17,12 @@ uv run ruff format .     # format
 
 uv run python -m northwind_agent.ingest                          # rebuild the index
 uv run python evals/hit_rate.py                                  # retrieval hit rates
+uv run streamlit run app/streamlit_app.py                        # chat app
 uv run python -m northwind_agent.ask "question" --role staff     # public | staff | compliance
                                                                  # add --include-superseded for audits
 ```
 Re-run ingest after changing documents, chunk settings or embedding models. The first run downloads
-the models. No UI command exists yet.
+the models.
 
 ## Layout
 - `data/docs/` documents; front matter is `title`, `department`, `access_level`, plus
@@ -41,6 +42,9 @@ the models. No UI command exists yet.
   what a role may read.
 - Answers cite their source documents. Without evidence, the agent says it does not know.
 - Only fictional data goes to the LLM endpoint.
+- The CLI and the app both call `pipeline.ask_question`. Do not add retrieval or answer logic
+  to either.
+- Never show one role's history or sources to another role.
 - Never index `evals/`.
 - When a document changes, keep `evals/facts.yaml` true. Do not edit documents or questions only
   to raise a hit rate.

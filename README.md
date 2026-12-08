@@ -2,7 +2,11 @@
 
 ## Demo
 
-_Placeholder: a short recording or screenshot will go here._
+| `public` | `staff` |
+|---|---|
+| ![Public role: the question "credit score" is answered with I don't know](docs/demo-public.png) | ![Staff role: the same question is answered with the minimum score of 620, with citations](docs/demo-staff.png) |
+
+_Same question, different role: the access filter hides the staff-only policy from public users._
 
 ## Overview
 
@@ -18,7 +22,7 @@ Portfolio project for AI engineering (LLMs and agents). All data is invented.
 - Hybrid retrieval (dense + BM25) with cross-encoder reranking
 - Access control (`public` / `staff` / `compliance`) enforced at retrieval time
 - Grounded answers with citations, and refusal when evidence is missing
-- Tracing with Langfuse and evaluation with Ragas
+- Tracing with Langfuse and evaluation with Ragas (planned)
 
 ## Status
 
@@ -28,7 +32,7 @@ Portfolio project for AI engineering (LLMs and agents). All data is invented.
 | Ingestion, role-filtered hybrid retrieval, reranking | Done |
 | Cited answers, command line | Done |
 | Used as a search tool by the KYC due-diligence agent | Planned (separate repo) |
-| Streamlit UI | Not built |
+| Streamlit chat app | Done |
 | Langfuse tracing, Ragas evals | Not built |
 
 ## Architecture
@@ -42,13 +46,14 @@ flowchart TB
     end
     E --> Q[("Qdrant local mode")]
 
+    UI["Streamlit chat app: question + role"] --> S["Hybrid search<br/>filter: role access, no superseded"]
     CLI["Command line: question + role"] --> S["Hybrid search<br/>filter: role access, no superseded"]
     Q --> S
     S --> F["RRF fusion: top 20"]
     F --> R["Cross-encoder rerank: top 5"]
     R --> L["LLM answers from these chunks only<br/>OpenAI-compatible endpoint"]
     L --> V["Citation check"]
-    V --> O["Cited answer, or: I don't know"]
+    V --> O["Cited answer, or: I don't know<br/>shown in the app or terminal"]
 
     K["KYC due-diligence agent<br/>(planned, separate repo)"] -. "search tool" .-> S
     style K stroke-dasharray: 5 5
@@ -87,6 +92,19 @@ untested.
 
 Questions 6 and 30 fail only on the first position; the right chunk still reaches the LLM.
 
+## Run the chat app
+
+```bash
+uv sync
+cp .env.example .env   # first time only, then fill in
+uv run python -m northwind_agent.ingest
+uv run streamlit run app/streamlit_app.py
+```
+
+Pick a role in the sidebar and try the example buttons. Ask for the minimum credit score as
+`public`, then as `staff`, to see the access filter. The role picker is a demo control, not a login.
+Questions and the retrieved chunks are sent to the LLM endpoint in `.env`.
+
 ## Quick start
 
 ```bash
@@ -105,7 +123,7 @@ uv run python -m northwind_agent.ask "What was the old sanctions threshold?" --r
 |---|---|
 | `data/docs/` | 40 bank documents with front matter |
 | `src/northwind_agent/` | Application code |
-| `app/` | Streamlit UI (later) |
+| `app/` | Streamlit chat app |
 | `evals/` | Seed questions, recorded facts, hit-rate script, Ragas runs (later) |
 | `tests/` | Tests |
 

@@ -4,10 +4,9 @@ import argparse
 import sys
 
 from northwind_agent.access import LEVELS
-from northwind_agent.answer import answer, build_llm
 from northwind_agent.config import Settings
-from northwind_agent.retrieve import IndexMissingError, retrieve
-from northwind_agent.store import open_client
+from northwind_agent.pipeline import ask_question, build_llm
+from northwind_agent.retrieve import IndexMissingError
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -25,12 +24,9 @@ def main(argv: list[str] | None = None) -> int:
     settings = Settings()
     try:
         llm = build_llm(settings)
-        client = open_client(settings)
-        try:
-            hits = retrieve(args.question, args.role, client, settings, args.include_superseded)
-        finally:
-            client.close()
-        result = answer(args.question, hits, llm)
+        result = ask_question(
+            args.question, args.role, args.include_superseded, settings, llm
+        ).answer
     except IndexMissingError as error:
         print(error, file=sys.stderr)
         return 1

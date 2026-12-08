@@ -1,7 +1,7 @@
 import pytest
 from langchain_core.messages import AIMessage
 
-from northwind_agent import ask
+from northwind_agent import ask, pipeline
 from northwind_agent.access import LEVELS
 from northwind_agent.answer import build_messages
 from northwind_agent.retrieve import retrieve, search_candidates
@@ -69,7 +69,7 @@ def test_cli_flag_controls_and_labels_old_sources(client, settings, monkeypatch,
 
     monkeypatch.setattr(ask, "Settings", lambda: settings)
     monkeypatch.setattr(ask, "build_llm", lambda _: CiteEverything())
-    monkeypatch.setattr(ask, "open_client", lambda _: OpenClient())
+    monkeypatch.setattr(pipeline, "open_client", lambda _: OpenClient())
 
     assert ask.main([SANCTIONS, "--role", "compliance", *flag]) == 0
 

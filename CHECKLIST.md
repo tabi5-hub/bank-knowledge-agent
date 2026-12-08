@@ -66,4 +66,4 @@ labelled as superseded.
 ## Operations
 - [ ] A Langfuse trace shows retrieval, rerank and LLM spans with latency and tokens
 - [ ] Switching the LLM endpoint needs only `.env` changes
-- [ ] Streamlit app answers a question at each access level
+- [x] Streamlit app answers a question at each access level (browser check 2026-12-08: 7 example buttons and audit mode, one run each)

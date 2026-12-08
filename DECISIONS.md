@@ -44,6 +44,16 @@
 | Old chunks marked in the prompt | Only the first chunk of an old document says it is superseded | Relying on the text | The model can still ignore the mark |
 | Evidence text per seed question | The right document is not enough if the chunk lacks the answer | Document hit rate only | Exact text match |
 
+## Chat app
+
+| Choice | Why | Rejected | Trade-off |
+|---|---|---|---|
+| `pipeline.ask_question` shared by CLI and app | One path to test and secure | Logic in each front end | One more module |
+| Open Qdrant per question, behind a lock | Local mode allows one client; the CLI stays usable while the app runs | One cached client | Reopening cost per question; questions are searched one at a time; a CLI search at the same instant fails |
+| History kept per role | Restricted text never carries over to a lower role | One shared history | Switching role shows a different conversation |
+| History not sent to the LLM | Same behaviour as the CLI; nothing to leak between turns | Follow-up rewriting | Follow-up questions do not work |
+| Same `I don't know` for blocked and unanswerable | Does not reveal that restricted documents exist | "You lack access" | A user cannot tell why |
+
 ## Next change to measure
 See "Known failures" in `README.md`. Compare each change with `evals/hit_rate.py`.
 
