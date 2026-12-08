@@ -1,0 +1,1 @@
+"""Northwind Bank knowledge agent."""

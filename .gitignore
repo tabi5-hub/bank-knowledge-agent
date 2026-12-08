@@ -1,0 +1,23 @@
+# secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# local data and model cache
+data/qdrant/
+.cache/
+
+# os / editor
+.DS_Store
+.claude/settings.local.json
