@@ -1,9 +1,17 @@
 # Northwind Bank Knowledge Agent
 
+## Demo
+
+_Placeholder: a short recording or screenshot will go here._
+
+## Overview
+
 A knowledge agent for **Northwind Bank**, a fictional bank. It answers questions from internal and
 public documents, cites its sources, and only uses documents the asker is allowed to see.
 
 Portfolio project for AI engineering (LLMs and agents). All data is invented.
+
+**What this shows:** RAG with hybrid search and reranking, access control, grounded answers, measured retrieval quality, and a Claude Code workflow.
 
 ## Goal
 
@@ -19,25 +27,31 @@ Portfolio project for AI engineering (LLMs and agents). All data is invented.
 | Project setup, 40 documents | Done |
 | Ingestion, role-filtered hybrid retrieval, reranking | Done |
 | Cited answers, command line | Done |
-| Agent with tools | Not built |
+| Used as a search tool by the KYC due-diligence agent | Planned (separate repo) |
 | Streamlit UI | Not built |
 | Langfuse tracing, Ragas evals | Not built |
 
-## Architecture (UI, tracing and evals are still planned)
+## Architecture
+
+Solid lines are built. Dashed lines are planned.
 
 ```mermaid
-flowchart LR
-    subgraph Ingestion
-        D[data/docs/*.md] --> C[Chunk + front matter] --> E[fastembed dense + BM25] --> Q[(Qdrant local)]
+flowchart TB
+    subgraph ingest["Ingestion"]
+        D["data/docs/*.md"] --> C["Chunks + front matter"] --> E["fastembed: dense + BM25"]
     end
-    U[Streamlit UI] -->|question + access level| A[LangChain agent]
-    A --> F[Hybrid search with access filter]
-    F --> Q
-    F --> R[Cross-encoder reranker] --> A
-    A <--> L[LLM, OpenAI-compatible endpoint]
-    A --> U
-    A -.traces.-> T[Langfuse]
-    A -.later.-> V[Ragas evals]
+    E --> Q[("Qdrant local mode")]
+
+    CLI["Command line: question + role"] --> S["Hybrid search<br/>filter: role access, no superseded"]
+    Q --> S
+    S --> F["RRF fusion: top 20"]
+    F --> R["Cross-encoder rerank: top 5"]
+    R --> L["LLM answers from these chunks only<br/>OpenAI-compatible endpoint"]
+    L --> V["Citation check"]
+    V --> O["Cited answer, or: I don't know"]
+
+    K["KYC due-diligence agent<br/>(planned, separate repo)"] -. "search tool" .-> S
+    style K stroke-dasharray: 5 5
 ```
 
 ## Results
