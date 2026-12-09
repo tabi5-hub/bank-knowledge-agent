@@ -17,6 +17,10 @@ uv run ruff format .     # format
 
 uv run python -m northwind_agent.ingest                          # rebuild the index
 uv run python evals/hit_rate.py                                  # retrieval hit rates
+uv run --group evals python evals/run_ragas.py                   # judged scores; resumes
+uv run python evals/run_refusals.py                              # "I don't know" rate
+                                                                 # --run <date> continues a run
+                                                                 # --answer-env .env.space: answers from another endpoint
 uv run streamlit run app/streamlit_app.py                        # chat app
 uv run python -m northwind_agent.ask "question" --role staff     # public | staff | compliance
                                                                  # add --include-superseded for audits
@@ -29,6 +33,7 @@ the models.
   `superseded_by` on replaced documents
 - `src/northwind_agent/` code; settings in `config.py`
 - `app/` Streamlit; `evals/` seed questions and Ragas; `tests/` pytest
+- `src/northwind_agent/demo.py` and `bootstrap.py` are for the public demo (limits, friendly errors, index at startup); it runs on Streamlit Community Cloud
 
 ## Rules
 - Never commit `.env`, keys, `data/qdrant/` or model caches.
@@ -45,6 +50,7 @@ the models.
 - The CLI and the app both call `pipeline.ask_question`. Do not add retrieval or answer logic
   to either.
 - Never show one role's history or sources to another role.
+- The app never shows exception text to visitors; details go to the log and to traces, with a reference.
 - Never index `evals/`.
 - When a document changes, keep `evals/facts.yaml` true. Do not edit documents or questions only
   to raise a hit rate.

@@ -3,9 +3,11 @@
 Retrieval and answering live in northwind_agent.pipeline. This file only displays them.
 """
 
+import time
+
 import streamlit as st
 
-from northwind_agent import pipeline
+from northwind_agent import bootstrap, demo, pipeline
 from northwind_agent.access import LEVELS
 from northwind_agent.answer import UNKNOWN
 from northwind_agent.config import Settings
@@ -48,13 +50,27 @@ The role picker is a **demo control, not a login**.
 
 def ask(question: str, role: str, audit: bool) -> dict:
     entry = {"question": question, "audit": audit, "result": None, "error": None}
+    settings = None
     try:
         settings = Settings()
         llm = pipeline.build_llm(settings)
         entry["result"] = pipeline.ask_question(question, role, audit, settings, llm)
-    except Exception as error:  # show it in the chat instead of crashing the page
-        entry["error"] = f"{type(error).__name__}: {error}"
+    except Exception as error:  # keep the chat alive; the visitor never sees the exception text
+        reference = demo.new_reference()
+        demo.log_error(settings, error, reference, role, audit)
+        entry["error"] = demo.friendly_error(error, reference)
     return entry
+
+
+@st.cache_resource(show_spinner="Building the search index. This happens once per start...")
+def build_index() -> bool:
+    return bootstrap.ensure_index(Settings())
+
+
+@st.cache_resource
+def daily_counter() -> demo.DailyCounter:
+    """One counter for every visitor of this process."""
+    return demo.DailyCounter()
 
 
 def show_sources(result: pipeline.Result) -> None:
@@ -76,7 +92,7 @@ def show_reply(entry: dict) -> None:
         if entry["audit"]:
             st.caption("Audit mode: superseded documents were included.")
         if entry["error"]:
-            st.error(f"Something went wrong. {entry['error']}", icon=":material/error:")
+            st.error(entry["error"], icon=":material/error:")
             return
         result = entry["result"]
         if result.answer.rejected_reply is not None:
@@ -111,8 +127,23 @@ with st.sidebar:
     st.subheader("How it works")
     st.markdown(HOW_IT_WORKS)
 
+demo.export_secrets(st.secrets)
+demo_settings = demo.DemoSettings()
+if demo_settings.mode:
+    st.warning(demo.BANNER, title=demo.BANNER_TITLE, icon=":material/info:")
+
 st.title("Northwind Bank Knowledge Agent")
 st.caption("A fictional bank. All documents are invented.")
+
+if demo_settings.mode:
+    # A public host starts without an index. The first visitor waits while it is built.
+    try:
+        build_index()
+    except Exception as error:
+        reference = demo.new_reference()
+        demo.log_error(None, error, reference, "-", False)
+        st.error(demo.friendly_error(error, reference), icon=":material/error:")
+        st.stop()
 
 st.markdown(f"**Example questions for `{role}`**")
 clicked = None
@@ -134,7 +165,13 @@ for entry in history:
 question = st.chat_input(f"Ask as {role}") or clicked
 if question:
     show_question(question)
-    with st.spinner("Searching and answering..."):
-        entry = ask(question, role, audit)
-    history.append(entry)
-    show_reply(entry)
+    usage = st.session_state.setdefault("usage", demo.Usage())
+    notice = demo.admit(usage, daily_counter(), demo_settings, time.monotonic())
+    if notice:
+        # Not added to the history, and the model is not called.
+        st.info(notice, icon=":material/hourglass_top:")
+    else:
+        with st.spinner("Searching and answering..."):
+            entry = ask(question, role, audit)
+        history.append(entry)
+        show_reply(entry)

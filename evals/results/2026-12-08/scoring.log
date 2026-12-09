@@ -1,0 +1,6 @@
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+  judge exhausted; waiting 600s
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+  judge exhausted; waiting 600s

@@ -1,0 +1,83 @@
+none-20 refused
+none-21 refused
+none-22 refused
+
+Answer model(s): gemini-3.5-flash-lite
+Cases run 3/41
+
+| Group | Said 'I don't know' | of which: reply withheld by citation check |
+|---|---|---|
+| not in any document | 3/3 | 0 |
+| blocked by role | 0/0 | 0 |
+
+Cases that did not refuse (read each one):
+none
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/portalocker/portalocker.py", line 1008, in lock
+    self.locker(fd, flags)
+BlockingIOError: [Errno 35] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/qdrant_client/local/qdrant_local.py", line 178, in _load
+    portalocker.lock(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/portalocker/portalocker.py", line 1151, in lock
+    _posix_locker_instance.lock(file, flags)
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/portalocker/portalocker.py", line 1011, in lock
+    raise exceptions.AlreadyLocked(
+portalocker.exceptions.AlreadyLocked: (BlockingIOError(35, 'Resource temporarily unavailable'), '[Errno 35] Resource temporarily unavailable')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 118, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 97, in main
+    result = ask_with_retries(case["question"], case["role"], settings, llm, args.pause)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/common.py", line 60, in ask_with_retries
+    return pipeline.ask_question(question, role, False, settings, llm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/pipeline.py", line 47, in ask_question
+    client = open_client(settings)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/store.py", line 18, in open_client
+    return QdrantClient(path=str(settings.qdrant_path))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/qdrant_client/qdrant_client.py", line 130, in __init__
+    self._client = QdrantLocal(
+                   ^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/qdrant_client/local/qdrant_local.py", line 91, in __init__
+    self._load()
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/qdrant_client/local/qdrant_local.py", line 183, in _load
+    raise RuntimeError(
+RuntimeError: Storage folder /Users/iviot/portfolio/bank-knowledge-agent/data/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead.
+none-extra-1 refused
+none-extra-2 refused
+none-extra-3 refused
+none-extra-4 refused
+none-extra-5 refused
+none-extra-6 refused
+none-extra-7 refused
+none-extra-8 refused
+none-extra-9 refused
+none-extra-10 refused
+none-extra-11 refused
+none-extra-12 refused
+blocked-9-public refused
+blocked-10-public refused
+blocked-11-public refused
+blocked-12-public refused
+blocked-13-public refused
+blocked-14-public refused
+blocked-15-public refused
+blocked-15-staff refused
+blocked-16-public refused
+blocked-16-staff refused
+blocked-17-public refused
+blocked-17-staff refused
+blocked-18-public refused
+blocked-18-staff refused

@@ -1,0 +1,580 @@
+  OpenAIRateLimitError; retry 1 in 15s
+  OpenAIRateLimitError; retry 2 in 30s
+  OpenAIRateLimitError; retry 3 in 60s
+  OpenAIRateLimitError; retry 4 in 120s
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2067, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1484, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1258, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~3h.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 115, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 94, in main
+    result = ask_with_retries(case["question"], case["role"], settings, llm, args.pause)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/common.py", line 49, in ask_with_retries
+    return pipeline.ask_question(question, role, False, settings, llm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/pipeline.py", line 65, in ask_question
+    message = generate(question, hits, llm)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/answer.py", line 83, in generate
+    return llm.invoke(build_messages(question, hits))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 554, in invoke
+    self.generate_prompt(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2011, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 1762, in generate
+    self._generate_with_cache(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2160, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2072, in _generate
+    _handle_openai_api_error(e)
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 772, in _handle_openai_api_error
+    raise OpenAIRateLimitError(
+langchain_openai.chat_models.base.OpenAIRateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~3h.
+  OpenAIRateLimitError; retry 1 in 15s
+  OpenAIRateLimitError; retry 2 in 30s
+  OpenAIRateLimitError; retry 3 in 60s
+  OpenAIRateLimitError; retry 4 in 120s
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2067, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1484, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1258, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~3h.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 115, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 94, in main
+    result = ask_with_retries(case["question"], case["role"], settings, llm, args.pause)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/common.py", line 49, in ask_with_retries
+    return pipeline.ask_question(question, role, False, settings, llm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/pipeline.py", line 65, in ask_question
+    message = generate(question, hits, llm)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/answer.py", line 83, in generate
+    return llm.invoke(build_messages(question, hits))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 554, in invoke
+    self.generate_prompt(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2011, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 1762, in generate
+    self._generate_with_cache(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2160, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2072, in _generate
+    _handle_openai_api_error(e)
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 772, in _handle_openai_api_error
+    raise OpenAIRateLimitError(
+langchain_openai.chat_models.base.OpenAIRateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~3h.
+== 15:12:45 refusals stopped; retry in 20 min
+  OpenAIRateLimitError; retry 1 in 15s
+  OpenAIRateLimitError; retry 2 in 30s
+  OpenAIRateLimitError; retry 3 in 60s
+  OpenAIRateLimitError; retry 4 in 120s
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2067, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1484, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1258, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~3h.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 115, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 94, in main
+    result = ask_with_retries(case["question"], case["role"], settings, llm, args.pause)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/common.py", line 49, in ask_with_retries
+    return pipeline.ask_question(question, role, False, settings, llm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/pipeline.py", line 65, in ask_question
+    message = generate(question, hits, llm)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/answer.py", line 83, in generate
+    return llm.invoke(build_messages(question, hits))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 554, in invoke
+    self.generate_prompt(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2011, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 1762, in generate
+    self._generate_with_cache(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2160, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2072, in _generate
+    _handle_openai_api_error(e)
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 772, in _handle_openai_api_error
+    raise OpenAIRateLimitError(
+langchain_openai.chat_models.base.OpenAIRateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~3h.
+== 15:36:57 refusals stopped; retry in 20 min
+  OpenAIRateLimitError; retry 1 in 15s
+  OpenAIRateLimitError; retry 2 in 30s
+  OpenAIRateLimitError; retry 3 in 60s
+  OpenAIRateLimitError; retry 4 in 120s
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2067, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1484, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1258, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~2h.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 115, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 94, in main
+    result = ask_with_retries(case["question"], case["role"], settings, llm, args.pause)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/common.py", line 49, in ask_with_retries
+    return pipeline.ask_question(question, role, False, settings, llm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/pipeline.py", line 65, in ask_question
+    message = generate(question, hits, llm)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/answer.py", line 83, in generate
+    return llm.invoke(build_messages(question, hits))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 554, in invoke
+    self.generate_prompt(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2011, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 1762, in generate
+    self._generate_with_cache(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2160, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2072, in _generate
+    _handle_openai_api_error(e)
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 772, in _handle_openai_api_error
+    raise OpenAIRateLimitError(
+langchain_openai.chat_models.base.OpenAIRateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~2h.
+== 16:01:10 refusals stopped; retry in 20 min
+  OpenAIRateLimitError; retry 1 in 15s
+  OpenAIRateLimitError; retry 2 in 30s
+  OpenAIRateLimitError; retry 3 in 60s
+  OpenAIRateLimitError; retry 4 in 120s
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2067, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1484, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1258, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~2h.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 115, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 94, in main
+    result = ask_with_retries(case["question"], case["role"], settings, llm, args.pause)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/common.py", line 49, in ask_with_retries
+    return pipeline.ask_question(question, role, False, settings, llm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/pipeline.py", line 65, in ask_question
+    message = generate(question, hits, llm)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/answer.py", line 83, in generate
+    return llm.invoke(build_messages(question, hits))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 554, in invoke
+    self.generate_prompt(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2011, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 1762, in generate
+    self._generate_with_cache(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2160, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2072, in _generate
+    _handle_openai_api_error(e)
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 772, in _handle_openai_api_error
+    raise OpenAIRateLimitError(
+langchain_openai.chat_models.base.OpenAIRateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~2h.
+== 16:25:22 refusals stopped; retry in 20 min
+  OpenAIRateLimitError; retry 1 in 15s
+  OpenAIRateLimitError; retry 2 in 30s
+  OpenAIRateLimitError; retry 3 in 60s
+Failed to export spans batch due to timeout, max retries or shutdown.
+  OpenAIRateLimitError; retry 4 in 120s
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2067, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1484, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1258, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~2h.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 115, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 94, in main
+    result = ask_with_retries(case["question"], case["role"], settings, llm, args.pause)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/common.py", line 49, in ask_with_retries
+    return pipeline.ask_question(question, role, False, settings, llm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/pipeline.py", line 65, in ask_question
+    message = generate(question, hits, llm)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/answer.py", line 83, in generate
+    return llm.invoke(build_messages(question, hits))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 554, in invoke
+    self.generate_prompt(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2011, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 1762, in generate
+    self._generate_with_cache(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2160, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2072, in _generate
+    _handle_openai_api_error(e)
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 772, in _handle_openai_api_error
+    raise OpenAIRateLimitError(
+langchain_openai.chat_models.base.OpenAIRateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~2h.
+== 18:35:19 refusals stopped; retry in 20 min
+  OpenAIRateLimitError; retry 1 in 15s
+  OpenAIRateLimitError; retry 2 in 30s
+  OpenAIRateLimitError; retry 3 in 60s
+  OpenAIRateLimitError; retry 4 in 120s
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2067, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1484, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1258, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~77m.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 115, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 94, in main
+    result = ask_with_retries(case["question"], case["role"], settings, llm, args.pause)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/common.py", line 49, in ask_with_retries
+    return pipeline.ask_question(question, role, False, settings, llm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/pipeline.py", line 65, in ask_question
+    message = generate(question, hits, llm)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/answer.py", line 83, in generate
+    return llm.invoke(build_messages(question, hits))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 554, in invoke
+    self.generate_prompt(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2011, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 1762, in generate
+    self._generate_with_cache(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2160, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2072, in _generate
+    _handle_openai_api_error(e)
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 772, in _handle_openai_api_error
+    raise OpenAIRateLimitError(
+langchain_openai.chat_models.base.OpenAIRateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~77m.
+== 18:59:31 refusals stopped; retry in 20 min
+  OpenAIRateLimitError; retry 1 in 15s
+  OpenAIRateLimitError; retry 2 in 30s
+  OpenAIRateLimitError; retry 3 in 60s
+  OpenAIRateLimitError; retry 4 in 120s
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2067, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1484, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1258, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~53m.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 115, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 94, in main
+    result = ask_with_retries(case["question"], case["role"], settings, llm, args.pause)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/common.py", line 49, in ask_with_retries
+    return pipeline.ask_question(question, role, False, settings, llm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/pipeline.py", line 65, in ask_question
+    message = generate(question, hits, llm)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/answer.py", line 83, in generate
+    return llm.invoke(build_messages(question, hits))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 554, in invoke
+    self.generate_prompt(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2011, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 1762, in generate
+    self._generate_with_cache(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2160, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2072, in _generate
+    _handle_openai_api_error(e)
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 772, in _handle_openai_api_error
+    raise OpenAIRateLimitError(
+langchain_openai.chat_models.base.OpenAIRateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~53m.
+== 19:23:44 refusals stopped; retry in 20 min
+  OpenAIRateLimitError; retry 1 in 15s
+  OpenAIRateLimitError; retry 2 in 30s
+  OpenAIRateLimitError; retry 3 in 60s
+  OpenAIRateLimitError; retry 4 in 120s
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2067, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1484, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1258, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~52m.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 115, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 94, in main
+    result = ask_with_retries(case["question"], case["role"], settings, llm, args.pause)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/common.py", line 49, in ask_with_retries
+    return pipeline.ask_question(question, role, False, settings, llm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/pipeline.py", line 65, in ask_question
+    message = generate(question, hits, llm)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/answer.py", line 83, in generate
+    return llm.invoke(build_messages(question, hits))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 554, in invoke
+    self.generate_prompt(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2011, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 1762, in generate
+    self._generate_with_cache(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2160, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2072, in _generate
+    _handle_openai_api_error(e)
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 772, in _handle_openai_api_error
+    raise OpenAIRateLimitError(
+langchain_openai.chat_models.base.OpenAIRateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~52m.
+== 20:20:29 refusals stopped; retry in 20 min
+  OpenAIRateLimitError; retry 1 in 15s
+  OpenAIRateLimitError; retry 2 in 30s
+  OpenAIRateLimitError; retry 3 in 60s
+  OpenAIRateLimitError; retry 4 in 120s
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2067, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1484, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1258, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~27m.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 115, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_refusals.py", line 94, in main
+    result = ask_with_retries(case["question"], case["role"], settings, llm, args.pause)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/common.py", line 49, in ask_with_retries
+    return pipeline.ask_question(question, role, False, settings, llm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/pipeline.py", line 65, in ask_question
+    message = generate(question, hits, llm)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/src/northwind_agent/answer.py", line 83, in generate
+    return llm.invoke(build_messages(question, hits))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 554, in invoke
+    self.generate_prompt(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2011, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 1762, in generate
+    self._generate_with_cache(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_core/language_models/chat_models.py", line 2160, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 2072, in _generate
+    _handle_openai_api_error(e)
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langchain_openai/chat_models/base.py", line 772, in _handle_openai_api_error
+    raise OpenAIRateLimitError(
+langchain_openai.chat_models.base.OpenAIRateLimitError: Error code: 429 - All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~27m.
+== 20:45:39 refusals stopped; retry in 20 min

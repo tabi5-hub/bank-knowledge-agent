@@ -27,6 +27,9 @@ from northwind_agent.store import dense_model
 
 METRICS = ("faithfulness", "answer_relevancy", "context_precision", "context_recall", "attribution")
 RETRY_STATUS = {429, 500, 502, 503, 504}
+# Kept low because the free tier limits tokens. Changing either re-scores saved questions.
+MAX_TOKENS = 2048
+RELEVANCY_QUESTIONS = 1
 
 
 class JudgeExhausted(RuntimeError):
@@ -152,10 +155,15 @@ class Judge:
             http_client=httpx.AsyncClient(transport=self.transport, timeout=180),
             max_retries=0,
         )
-        # Reasoning models spend output tokens before the JSON, so allow plenty.
-        self.llm = llm_factory(model, client=client, temperature=0, max_tokens=4096)
+        # Reasoning models spend output tokens before the JSON, so leave room for both.
+        self.llm = llm_factory(model, client=client, temperature=0, max_tokens=MAX_TOKENS)
+        self.settings_tag = (
+            f"{model} max_tokens={MAX_TOKENS} relevancy_questions={RELEVANCY_QUESTIONS}"
+        )
         self.faithfulness = Faithfulness(llm=self.llm)
-        self.relevancy = AnswerRelevancy(llm=self.llm, embeddings=LocalEmbeddings(settings))
+        self.relevancy = AnswerRelevancy(
+            llm=self.llm, embeddings=LocalEmbeddings(settings), strictness=RELEVANCY_QUESTIONS
+        )
         self.precision = ContextPrecision(llm=self.llm)
         self.recall = ContextRecall(llm=self.llm)
 
@@ -193,8 +201,12 @@ class Judge:
         reference: str,
         sources: list[tuple[str, str]],
         only: tuple[str, ...] = METRICS,
+        on_result=None,
     ) -> tuple[dict, dict, list]:
-        """Returns (scores, errors, attribution detail). A refusal has no claims to judge."""
+        """Returns (scores, errors, attribution detail). A refusal has no claims to judge.
+
+        `on_result(name, value, error, claims)` is called as each metric finishes.
+        """
         contexts = [text for _, text in sources]
         refused = answer == UNKNOWN
         calls = {
@@ -209,10 +221,18 @@ class Judge:
             "attribution": None if refused else lambda: self.attribution(answer, sources),
         }
         scores, errors, claims = {}, {}, []
+
+        def done(name: str, value, error: str | None = None) -> None:
+            scores[name] = value
+            if error:
+                errors[name] = error
+            if on_result:
+                on_result(name, value, error, claims if name == "attribution" else None)
+
         for name in only:
             call = calls[name]
             if call is None:
-                scores[name] = None
+                done(name, None)
                 continue
             self.transport.exhausted = False
             self.transport.label = name
@@ -221,11 +241,12 @@ class Judge:
             except Exception as error:  # one bad metric must not lose the others
                 if self.transport.exhausted:
                     raise JudgeExhausted(self.model) from None
-                scores[name], errors[name] = None, f"{type(error).__name__}: {str(error)[:200]}"
+                done(name, None, f"{type(error).__name__}: {str(error)[:200]}")
                 continue
             if name == "attribution":
-                scores[name], claims = result["score"], result["claims"]
+                claims = result["claims"]
+                done(name, result["score"])
             else:
                 value = float(result.value)
-                scores[name] = None if value != value else value  # NaN means not scorable
+                done(name, None if value != value else value)  # NaN means not scorable
         return scores, errors, claims

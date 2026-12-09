@@ -77,6 +77,7 @@ The one top-1 gain is question 17, where the 2023 sanctions policy had ranked fi
 
 **Read these with care.** The corpus is small and invented, and one author wrote the documents, the
 questions and the expected answers. They measure retrieval only, not the quality of answers.
+The reference answers used for the judged scores were reviewed by the author against the documents.
 
 ## Known failures
 

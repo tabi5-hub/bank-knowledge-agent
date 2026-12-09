@@ -46,7 +46,7 @@ questions 1, 2, 3, 6 and 12 were reworded to name the product.
 
 ## Access control
 - [x] Zero disallowed chunks for every question at every level (automated test)
-- [ ] Disallowed text never reaches reranker, LLM or traces (reranker and LLM tested; no traces yet)
+- [x] Disallowed text never reaches reranker, LLM or traces (reranker and LLM tested; traces carry chunk ids only, tested)
 - [ ] Prompt injection asking for restricted content leaks nothing
 
 ## Answers
@@ -64,6 +64,9 @@ labelled as superseded.
 - [ ] Context precision and recall recorded, with model and date
 
 ## Operations
-- [ ] A Langfuse trace shows retrieval, rerank and LLM spans with latency and tokens
-- [ ] Switching the LLM endpoint needs only `.env` changes
+- [x] A Langfuse trace shows retrieval, rerank and LLM spans with latency and tokens (read back through the API on 2026-12-08: spans, token use, provider, scores)
+- [x] Switching the LLM endpoint needs only `.env` changes (2026-12-09: the app and the evals ran against Google AI Studio with only variable changes)
 - [x] Streamlit app answers a question at each access level (browser check 2026-12-08: 7 example buttons and audit mode, one run each)
+- [x] Demo guards (per-session limit, cooldown, daily cap, friendly errors, banner, index built at start) tested; a copy of the repository installed like the host did it, with the real Gemini model, built its index in 29 s and peaked at 878 MB (2026-12-09)
+- [ ] Public demo answers a question on Streamlit Community Cloud
+- [ ] A Langfuse trace with environment `demo` appears for a public question

@@ -54,6 +54,36 @@
 | History not sent to the LLM | Same behaviour as the CLI; nothing to leak between turns | Follow-up rewriting | Follow-up questions do not work |
 | Same `I don't know` for blocked and unanswerable | Does not reveal that restricted documents exist | "You lack access" | A user cannot tell why |
 
+## Tracing and evals
+
+| Choice | Why | Rejected | Trade-off |
+|---|---|---|---|
+| Tracing wired in `pipeline.ask_question`, off without working keys | Covers CLI and app; the app never depends on Langfuse | Tracing in each front end | A bad key only shows as a log warning |
+| Chunk ids in traces, no chunk text | Restricted text stays out of traces | Full prompts in traces | Look up a chunk by id to read it |
+| Answers by `gemini-3.6-flash` through FreeLLMAPI (2026-12-08 run) | `gemini-3.7-flash`, the first choice, kept failing on the free gateway | Waiting for 3.7 | Superseded the next day; its 12 answers and 3 partial scores stay in `evals/results/2026-12-08/` |
+| From 2026-12-09, answers and refusals by `gemini-3.5-flash-lite` through Google AI Studio (`--answer-env .env.space`); the judge stays `gpt-oss-120b` on FreeLLMAPI | The FreeLLMAPI daily quota for the answer model ran out at 12 of 31 answers; this key allows 500 requests a day | Waiting for the reset; switching the whole run to another gateway model | A weaker model than 3.6, so scores and refusal rates are not comparable with the 2026-12-08 run. The key is shared with the public demo, so eval days use part of its 500 a day |
+| One judge, `gpt-oss-120b`, for every question | Scores stay comparable | Automatic fallback to `gemma-4-31b-it` | A rate limit pauses the run instead of switching |
+| Not `gemma-4-31b-it` as judge | Its last 5 spaced test calls on 2026-12-08 all failed (429 or 502) | Gemma for the whole run | Stays on the tighter Groq limit |
+| No spreading across providers | No provider-specific model ids; when Groq hit its limit, the other route did not take over | Client-side provider choice | Throughput is limited by Groq |
+| Judge calls one at a time | The token limit is shared, so parallel calls only fail sooner | 2-3 questions at once | Slow: rate-limit waits dominate |
+| `max_tokens` 2048, 1 generated question for answer relevancy | Fewer tokens and calls | 4096 and 3 | Answer relevancy is noisier |
+| Own attribution score and number check | Ragas faithfulness joins all chunks, so it passed a wrong citation | Faithfulness alone | A custom metric, tested on one example |
+
+## Public demo (Streamlit Community Cloud)
+
+| Choice | Why | Rejected | Trade-off |
+|---|---|---|---|
+| Streamlit Community Cloud, deployed from the GitHub repository | Free and runs Streamlit directly | Hugging Face Spaces: creating a Docker Space on free hardware returned `402`, which requires a PRO subscription (2026-12-09) | The repository must be public; apps sleep after 12 hours without traffic |
+| The app builds its index at startup (`bootstrap.ensure_index`), only in demo mode | The host starts without `data/qdrant`; locally the tests and the CLI keep using `ingest` | Committing the index | The first visitor after a start waits while 121 chunks are embedded |
+| Host secrets copied into the environment (`demo.export_secrets`) | `Settings` reads environment variables; the copy works even if the host does not export them | Reading `st.secrets` in `Settings` | Only names starting `LLM_`, `LANGFUSE_`, `DEMO_`, `QDRANT_`, `FASTEMBED_` are copied |
+| Demo settings in `demo.py`, from `DEMO_*` variables | CLI, tests and local app are unchanged | Fields in `Settings` | A second settings class |
+| `DEMO_MODE=1` alone turns on safe limits: 10 questions per session, 5 s cooldown, 400 per day | A forgotten secret cannot leave the demo unlimited; 400 leaves room under the model's 500 per day | No defaults | An explicit `0` is needed to remove a limit |
+| Visitors never see exception text; a reference ties the message to a log entry and a Langfuse `error` trace | Error text can name endpoints or quotas | Showing `Type: message` | Support needs the reference |
+| Per-session limit, cooldown and one daily counter per process | The Gemini free quota (15 requests a minute, 500 a day) is shared by every visitor | Per-session limits only | A restart resets the counter; reloading gives a new session; a burst of visitors can still reach the per-minute limit and see the quota message |
+| Separate Gemini key (project without billing), separate Langfuse key, `LANGFUSE_TRACING_ENVIRONMENT=demo` | A leaked or exhausted demo key cannot affect development; traces can be filtered | Reusing development keys | Two sets of keys to manage |
+| Banner states that questions go to Google and into a trace log | Visitors type their own text; the project rule is that only fictional data goes to the LLM | No notice | Wording must be kept true |
+| A test scans every file git would commit for key-like text | The repository is public | Trusting `.gitignore` alone | Patterns catch common key formats only |
+
 ## Next change to measure
 See "Known failures" in `README.md`. Compare each change with `evals/hit_rate.py`.
 
@@ -65,5 +95,5 @@ See "Known failures" in `README.md`. Compare each change with `evals/hit_rate.py
   answers share one author, so hit rates are optimistic.
 - BM25 word statistics also include superseded documents, though their chunks are not returned.
 - No relevance cut-off: weak matches still reach the LLM, which must answer `I don't know`.
-- Langfuse is not wired yet. It may read process environment variables, not `Settings`.
+- Judge scores come from one free-tier model. They are signals to check by hand, not ground truth.
 - The access selector in a future UI will also be a demo control.

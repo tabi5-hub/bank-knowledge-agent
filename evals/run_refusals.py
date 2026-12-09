@@ -10,12 +10,12 @@ import argparse
 import sys
 
 import yaml
-from common import ask_with_retries, load_records, run_dir, save_records
+from common import answer_settings, ask_with_retries, load_records, run_dir, save_records
 
 from northwind_agent import tracing
 from northwind_agent.access import LEVELS
 from northwind_agent.answer import UNKNOWN, build_llm
-from northwind_agent.config import ROOT, Settings
+from northwind_agent.config import ROOT
 from northwind_agent.seed_questions import seed_questions
 
 UNANSWERABLE = ROOT / "evals" / "unanswerable.yaml"
@@ -79,9 +79,12 @@ def main() -> int:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--pause", type=float, default=4.0)
     parser.add_argument("--run")
+    parser.add_argument(
+        "--answer-env", help="env file layered over .env for the answer model, e.g. .env.space"
+    )
     args = parser.parse_args()
 
-    settings = Settings()
+    settings = answer_settings(args.answer_env)
     llm = build_llm(settings)
     folder = run_dir(args.run)
     path = folder / "refusals.jsonl"
