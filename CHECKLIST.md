@@ -60,8 +60,9 @@ question refused; the sanctions threshold answered as 85%, with the superseded 9
 labelled as superseded.
 
 ## Evals (Ragas)
-- [ ] Faithfulness at least 0.9
-- [ ] Context precision and recall recorded, with model and date
+- [ ] Faithfulness at least 0.9 (partial run 2026-12-10: 0.89 on 9 of 31 questions; not enough to tick)
+- [ ] Context precision and recall recorded, with model and date (partial: 0.90 and 1.00 on 10 of 31, `gemini-3.5-flash-lite` answers, `gpt-oss-120b` judge)
+- [x] "I don't know" rate measured: 41 of 41 refused (2026-12-09 run)
 
 ## Operations
 - [x] A Langfuse trace shows retrieval, rerank and LLM spans with latency and tokens (read back through the API on 2026-12-08: spans, token use, provider, scores)

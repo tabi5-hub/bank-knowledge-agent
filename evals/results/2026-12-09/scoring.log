@@ -14,3 +14,157 @@ Q34 answering
 Q35 answering
   Q1 faithfulness: 0.0
   Q1 answer_relevancy: 0.8996232893634684
+  Q1 context_precision: 0.9166666666361111
+  Q1 context_recall: 1.0
+  Q1 attribution: 1.0
+  Q2 faithfulness: 1.0
+  Q2 answer_relevancy: 0.9930624122127024
+  Q2 context_precision: 0.9166666666361111
+  Q2 context_recall: 1.0
+  Q2 attribution: 1.0
+  Q3 faithfulness: 1.0
+  Q3 answer_relevancy: 0.9973386593548522
+  Q3 context_precision: 0.99999999995
+API call failed on attempt 1 (APIConnectionError)
+Max retries exceeded. Total attempts: 1 (APIConnectionError)
+  Q3 context_recall: InstructorRetryException: Connection error.
+  Q3 attribution: 1.0
+  Q4 faithfulness: 1.0
+API call failed on attempt 1 (APIConnectionError)
+Max retries exceeded. Total attempts: 1 (APIConnectionError)
+  Q4 answer_relevancy: InstructorRetryException: Connection error.
+API call failed on attempt 1 (APIConnectionError)
+Max retries exceeded. Total attempts: 1 (APIConnectionError)
+  Q4 context_precision: InstructorRetryException: Connection error.
+  Q4 context_recall: 1.0
+  Q4 attribution: 1.0
+API call failed on attempt 1 (APIConnectionError)
+Max retries exceeded. Total attempts: 1 (APIConnectionError)
+  Q5 faithfulness: InstructorRetryException: Connection error.
+  Q5 answer_relevancy: 0.8882430998163127
+  Q5 context_precision: 0.99999999995
+  Q5 context_recall: 1.0
+  Q5 attribution: 1.0
+  Q6 faithfulness: None
+  Q6 answer_relevancy: None
+  Q6 context_precision: 0.8041666666465626
+  Q6 context_recall: 1.0
+  Q6 attribution: None
+  Q7 faithfulness: None
+  Q7 answer_relevancy: None
+  Q7 context_precision: 0.49999999995
+  Q7 context_recall: 1.0
+  Q7 attribution: None
+  Q8 faithfulness: 1.0
+  Q8 answer_relevancy: 0.8450888651305266
+  Q8 context_precision: 0.99999999995
+  Q8 context_recall: 1.0
+  Q8 attribution: 1.0
+  Q9 faithfulness: 1.0
+  Q9 answer_relevancy: 1.0000000000000002
+  Q9 context_precision: 0.8333333332916666
+  Q9 context_recall: 1.0
+  Q9 attribution: 1.0
+  Q10 faithfulness: 1.0
+  Q10 answer_relevancy: 0.9437310895908048
+  Q10 context_precision: 0.9999999999
+  Q10 context_recall: 1.0
+  Q10 attribution: 1.0
+  Q11 faithfulness: 1.0
+  Q11 answer_relevancy: 0.8962339170960175
+  Q11 context_precision: 0.99999999995
+  Q11 context_recall: 1.0
+  Q11 attribution: 1.0
+  Q12 faithfulness: 1.0
+  Q12 answer_relevancy: 0.8718886699664106
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+  judge exhausted; waiting 600s
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+  judge exhausted; waiting 600s
+
+Answer model(s): gemini-3.5-flash-lite
+Judge: gpt-oss-120b max_tokens=2048 relevancy_questions=1
+Questions answered 31/31, fully scored 8/31
+Answered 'I don't know' on an answerable question: 3 ['6', '7', '19']
+
+| Metric | Mean | Questions scored | Below 1.0 |
+|---|---|---|---|
+| faithfulness | 0.89 | 9 | 1 |
+| answer_relevancy | 0.93 | 9 | 1, 2, 3, 5, 8, 10, 11, 12 |
+| context_precision | 0.90 | 10 | 1, 2, 6, 7, 9 |
+| context_recall | 1.00 | 10 | - |
+| attribution | 1.00 | 9 | - |
+
+Number check flags (read each one):
+none
+
+Metric errors:
+Q3 context_recall: InstructorRetryException: Connection error.
+Q4 answer_relevancy: InstructorRetryException: Connection error.
+Q4 context_precision: InstructorRetryException: Connection error.
+Q5 faithfulness: InstructorRetryException: Connection error.
+
+Judge served by: groq/openai/gpt-oss-120b, ovh/gpt-oss-120b
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_ragas.py", line 92, in score_all
+    await score_record(judge, record, reference, save)
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_ragas.py", line 71, in score_record
+    await judge.score(
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/judge.py", line 243, in score
+    raise JudgeExhausted(self.model) from None
+judge.JudgeExhausted: gpt-oss-120b
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_ragas.py", line 212, in run
+    if not await score_all(judge, chosen, references, lambda: save_records(path, records)):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_ragas.py", line 99, in score_all
+    await sleep(WAIT_SECONDS)
+  File "/Users/iviot/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/asyncio/tasks.py", line 665, in sleep
+    return await future
+           ^^^^^^^^^^^^
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_ragas.py", line 282, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_ragas.py", line 278, in main
+    return asyncio.run(probe(args) if args.probe else run(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/iviot/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iviot/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/Users/iviot/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/Users/iviot/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/Users/iviot/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_ragas.py", line 219, in run
+    attach_scores(settings, records)
+  File "/Users/iviot/portfolio/bank-knowledge-agent/evals/run_ragas.py", line 132, in attach_scores
+    client.flush()
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langfuse/_client/client.py", line 2403, in flush
+    self._resources.flush()
+  File "/Users/iviot/portfolio/bank-knowledge-agent/.venv/lib/python3.12/site-packages/langfuse/_client/resource_manager.py", line 612, in flush
+    self._score_queue.join()
+  File "/Users/iviot/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/queue.py", line 90, in join
+    self.all_tasks_done.wait()
+  File "/Users/iviot/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/threading.py", line 355, in wait
+    waiter.acquire()
+  File "/Users/iviot/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 157, in _on_sigint
+    raise KeyboardInterrupt()
+KeyboardInterrupt

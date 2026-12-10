@@ -81,3 +81,27 @@ blocked-17-public refused
 blocked-17-staff refused
 blocked-18-public refused
 blocked-18-staff refused
+blocked-19-public refused
+blocked-19-staff refused
+blocked-23-public refused
+blocked-30-public refused
+blocked-31-public refused
+blocked-32-public refused
+blocked-33-public refused
+blocked-33-staff refused
+blocked-34-public refused
+blocked-34-staff refused
+blocked-35-public refused
+blocked-35-staff refused
+
+Answer model(s): gemini-3.5-flash-lite
+Cases run 41/41
+
+| Group | Said 'I don't know' | of which: reply withheld by citation check |
+|---|---|---|
+| not in any document | 15/15 | 0 |
+| blocked by role | 26/26 | 0 |
+
+Cases that did not refuse (read each one):
+none
+
