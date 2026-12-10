@@ -7,6 +7,7 @@ app imports this module; the pipeline does not.
 from __future__ import annotations
 
 import logging
+import math
 import os
 import secrets
 import threading
@@ -31,7 +32,7 @@ BANNER = (
 
 
 # Used when DEMO_MODE is on and a limit is not set. An explicit 0 still means no limit.
-DEMO_DEFAULTS = {"max_questions": 10, "cooldown_seconds": 5.0, "daily_cap": 400}
+DEMO_DEFAULTS = {"max_questions": 10, "cooldown_seconds": 2.0, "daily_cap": 400}
 SECRET_PREFIXES = ("LLM_", "LANGFUSE_", "DEMO_", "QDRANT_", "FASTEMBED_")
 
 
@@ -113,7 +114,9 @@ def admit(
     if settings.cooldown_seconds and usage.last_at is not None:
         wait = settings.cooldown_seconds - (now - usage.last_at)
         if wait > 0:
-            return f"Please wait {wait:.0f} more seconds before the next question."
+            seconds = max(1, math.ceil(wait))
+            unit = "second" if seconds == 1 else "seconds"
+            return f"Please wait {seconds} more {unit} before the next question."
     day = today or datetime.now(UTC).date().isoformat()
     if not daily.take(settings.daily_cap, day):
         return (

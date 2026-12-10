@@ -164,13 +164,14 @@ for entry in history:
 
 question = st.chat_input(f"Ask as {role}") or clicked
 if question:
-    show_question(question)
     usage = st.session_state.setdefault("usage", demo.Usage())
     notice = demo.admit(usage, daily_counter(), demo_settings, time.monotonic())
     if notice:
-        # Not added to the history, and the model is not called.
+        # The question is neither shown nor kept, so no unanswered question stays in the chat.
+        # The model is not called.
         st.info(notice, icon=":material/hourglass_top:")
     else:
+        show_question(question)
         with st.spinner("Searching and answering..."):
             entry = ask(question, role, audit)
         history.append(entry)

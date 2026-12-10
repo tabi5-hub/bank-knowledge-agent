@@ -179,6 +179,9 @@ def test_cooldown_blocks_a_quick_second_question(app, monkeypatch):
     ask(app, SANCTIONS)
     assert len(app.calls) == 1
     assert "Please wait" in app.info[-1].value
+    # The blocked question is not left in the chat without an answer.
+    assert len(app.chat_message) == 2
+    assert len(app.session_state["history"]["public"]) == 1
 
 
 def test_demo_mode_builds_the_index_before_any_question(app, monkeypatch):

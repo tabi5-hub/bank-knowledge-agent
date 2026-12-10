@@ -32,6 +32,8 @@ def test_cooldown_shows_the_seconds_left_and_then_allows_again():
     settings = limits(cooldown_seconds=5)
     assert demo.admit(usage, daily, settings, now=100) is None
     assert "wait 3 more seconds" in demo.admit(usage, daily, settings, now=102)
+    assert "wait 1 more second before" in demo.admit(usage, daily, settings, now=104.2)
+    assert "wait 1 more second before" in demo.admit(usage, daily, settings, now=104.9)
     assert usage.asked == 1  # the refused question did not count
     assert demo.admit(usage, daily, settings, now=105) is None
 
@@ -122,12 +124,12 @@ def test_zero_means_unlimited(value):
 
 def test_demo_mode_alone_turns_on_safe_limits(monkeypatch):
     settings = demo.DemoSettings(_env_file=None, mode=True)
-    assert (settings.max_questions, settings.cooldown_seconds, settings.daily_cap) == (10, 5.0, 400)
+    assert (settings.max_questions, settings.cooldown_seconds, settings.daily_cap) == (10, 2.0, 400)
 
 
 def test_an_explicit_value_beats_the_demo_default_even_zero():
     settings = demo.DemoSettings(_env_file=None, mode=True, max_questions=3, daily_cap=0)
-    assert (settings.max_questions, settings.daily_cap, settings.cooldown_seconds) == (3, 0, 5.0)
+    assert (settings.max_questions, settings.daily_cap, settings.cooldown_seconds) == (3, 0, 2.0)
 
 
 def test_host_secrets_reach_the_environment_without_overriding(monkeypatch):

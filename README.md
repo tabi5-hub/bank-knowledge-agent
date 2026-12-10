@@ -2,6 +2,8 @@
 
 ## Demo
 
+Live demo: https://northwind-bank-agent.streamlit.app (fictional bank; the role picker is a demo control)
+
 | `public` | `staff` |
 |---|---|
 | ![Public role: the question "credit score" is answered with I don't know](docs/demo-public.png) | ![Staff role: the same question is answered with the minimum score of 620, with citations](docs/demo-staff.png) |
