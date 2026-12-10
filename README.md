@@ -81,6 +81,46 @@ The one top-1 gain is question 17, where the 2023 sanctions policy had ranked fi
 questions and the expected answers. They measure retrieval only, not the quality of answers.
 The reference answers used for the judged scores were reviewed by the author against the documents.
 
+### Answer quality: partial run
+
+**Partial: 8 of 31 answerable questions are fully scored.** The judge's free-tier daily quota ran
+out repeatedly, and the run was stopped on 2026-12-10 with what it had. All 31 answers exist. Raw
+files: `evals/results/2026-12-09/`. Answers and refusals by `gemini-3.5-flash-lite` (Google AI
+Studio, 500 requests a day); judge `gpt-oss-120b` (free gateway) for every score.
+
+| Metric | Mean | Questions scored |
+|---|---|---|
+| Faithfulness | 0.89 | 9 of 31 |
+| Answer relevancy | 0.93 | 9 of 31 |
+| Context precision | 0.90 | 10 of 31 |
+| Context recall | 1.00 | 10 of 31 |
+| Attribution (each claim against its cited document only) | 1.00 | 9 of 31 |
+
+The scored questions are the first twelve, so they are not a random sample. Four metric calls
+failed with connection errors (Q3 recall, Q4 relevancy and precision, Q5 faithfulness) and are
+missing, not zero. The targets in `CHECKLIST.md` (faithfulness at least 0.9) are **not** met or
+claimed: 0.89 over 9 questions says little.
+
+**"I don't know" rate** (41 cases, all run): 15 of 15 questions that no document answers, and 26 of
+26 questions blocked by role, got "I don't know". None was withheld by the citation check. This
+counts the refusal wording only; it does not check that nothing leaked in other words.
+
+**Answerable questions answered "I don't know":** 3 of 31 (Q6, Q7, Q19). Q6 and Q19 are known
+retrieval failures above; Q6's first reply was withheld by the citation check. Q7 needs a
+calculation.
+
+**Read by hand.** The one faithfulness score below 1 is Q1 (0.0). The answer, "A replacement debit
+card costs €10.00", is stated word for word in the cited Everyday Current Account Terms and the
+attribution check agrees, so I read this as a judge error and left the score as it is.
+
+**Caveats.** One judge, one run, no repeat. The judge is a free-tier model, relevancy uses one
+generated question, and the same author wrote the documents, questions and references. An earlier
+run (2026-12-08, `gemini-3.6-flash`, 12 answers, 3 partly scored) used a different answer model and
+is not comparable. The misattribution probe (`evals/results/2026-12-08/misattribution_probe.json`)
+was run with earlier judge settings, not with the final ones: faithfulness gave 0.5 and attribution
+1.0 on a sentence that quotes the right document against a wrong claim, which is the case the
+attribution score exists for. Not scored at all: 13 to 19 and 24 to 35. Questions 1 to 12 have some or all metrics.
+
 ## Known failures
 
 In all four, the chunk holding the answer was among the 20 search candidates. The ideas below are
